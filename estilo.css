@@ -1,0 +1,48 @@
+/* 
+  Archivos adaptados basándonos en referencias de Bootstrap 5.
+  Las personalizaciones aquí son mínimas, enfocadas en la paleta de colores requerida y 
+  algunas utilidades específicas, ya que el grueso del trabajo y responsive recae en Bootstrap 5.
+*/
+
+:root {
+    /* Aquí se definen en variables los colores principales extraídos de paleta_color.png */
+    /* Modifícalos con los hexágonos correspondientes si deseas cambiar el matiz principal */
+    --color-principal: #ffcc00; /* Ejemplo de color que resalta (Amarrillo potente automovilístico) */
+    --color-secundario: #1a1a1a;
+    --texto-oscuro: #333333;
+    --texto-claro: #ffffff;
+}
+
+body {
+    /* Tipografía sencilla legible recomendada en pantallas */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--texto-oscuro);
+}
+
+/* Clase requerida por solicitud: Header con un color que resalte */
+.color-resalte {
+    background-color: var(--color-principal) !important;
+}
+
+.text-dark {
+    color: var(--texto-oscuro) !important;
+}
+
+/* 
+  Para mantener accesibilidad (a11y), asegurarse de que si el fondo resalta (e.g. amarillo),
+  el texto sobre él contraste adecuadamente (color oscuro).
+*/
+.color-resalte h1,
+.color-resalte p {
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.2); /* Sombra suave para a11y legibilidad */
+}
+
+/* Sombras en estado hover para las tarjetas (experiencia de usuario) */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
